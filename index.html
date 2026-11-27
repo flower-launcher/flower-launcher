@@ -61,6 +61,9 @@ footer{padding:40px 5vw;text-align:center;color:var(--mute);font-size:13px;borde
 <nav><a class="brand" href="#top"><img src="favicon.png" alt="">FLOWER LAUNCHER</a><a class="l" href="#features">Возможности</a><a class="l" href="#how">Как начать</a><a class="l" href="#faq">Вопросы</a><a class="btn sm" href="#download">Скачать</a></nav>
 <header class="hero" id="top"><div class="rv">
 <h1>Твой Minecraft.<br><span>Твой лаунчер.</span></h1>
+<p style="text-align: center; margin-top: 15px; color: #ccc;">
+  Уже скачали: <span id="download-count">загрузка...</span> раз
+</p>
 <p class="lead">Моды, ресурс паки, шейдеры, сборки и скины с Modrinth в одном красивом окне. Установка в пару кликов, Java ставится сама.</p>
 <div class="cta"><a class="btn dl-link" href="#download">⬇ Скачать для Windows</a><a class="btn ghost" href="#features">Возможности</a></div>
 <div class="chips"><span>Бесплатно</span><span>Windows 10/11</span><span>Fabric · Quilt · Vanilla</span><span>Все релизы Minecraft</span></div></div><div class="scroll"></div></header>
@@ -89,16 +92,37 @@ footer{padding:40px 5vw;text-align:center;color:var(--mute);font-size:13px;borde
 <details class="rv"><summary>Можно ли поменять скин без лицензии?</summary><p>Да. Для локального аккаунта лаунчер сам ставит мод для скинов и подкладывает выбранный скин при запуске.</p></details></section>
 <footer>Flower Launcher не связан с Mojang AB и Microsoft. Minecraft — торговая марка Mojang AB.</footer>
 <script>
-// ВСТАВЬТЕ сюда ссылку на установщик (например, GitHub Releases или Google Диск):
-var DOWNLOAD_URL = "https://github.com/abdullamirzoev2011-dotcom/flower-launcher/releases/download/1.0.0/Flower.Launcher.Setup.1.0.0.exe";
+// 1. Ссылка на скачивание (ОБНОВЛЕНА на новый ник)
+var DOWNLOAD_URL = "https://github.com/flower-launcher/flower-launcher/releases/download/1.0.0/Flower.Launcher.Setup.1.0.0.exe";
 if (DOWNLOAD_URL) document.querySelectorAll(".dl-link").forEach(function (a) { a.href = DOWNLOAD_URL; });
-// появление блоков при прокрутке
+
+// 2. Счётчик скачиваний
+const apiUrl = 'https://api.github.com/repos/flower-launcher/flower-launcher/releases/tags/1.0.0';
+fetch(apiUrl)
+  .then(response => {
+    if (!response.ok) throw new Error('Ошибка сети');
+    return response.json();
+  })
+  .then(data => {
+    const asset = data.assets.find(a => a.name === 'Flower.Launcher.Setup.1.0.0.exe');
+    const counterElement = document.getElementById('download-count');
+    if (asset && counterElement) {
+      counterElement.textContent = asset.download_count;
+    } else if (counterElement) {
+      counterElement.textContent = '0';
+    }
+  })
+  .catch(error => {
+    console.error('Ошибка при получении статистики:', error);
+    const counterElement = document.getElementById('download-count');
+    if (counterElement) counterElement.textContent = '?';
+  });
+
+// 3. Анимации и эффекты
 var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
 document.querySelectorAll(".rv").forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
-// подсветка пункта меню
 var links = document.querySelectorAll("nav a.l"), so = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id); }); }); }, { rootMargin: "-45% 0px -50% 0px" });
 document.querySelectorAll("section[id]").forEach(function (s) { so.observe(s); });
-// свечение карточек за курсором и лёгкий наклон окна лаунчера
 document.querySelectorAll(".card").forEach(function (c) { c.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }); });
 var m = document.getElementById("mock");
 if (m && matchMedia("(hover:hover)").matches) { m.parentNode.style.perspective = "1200px"; m.addEventListener("pointermove", function (e) { var r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; m.style.transform = "rotateY(" + x * 6 + "deg) rotateX(" + -y * 5 + "deg)"; }); m.addEventListener("pointerleave", function () { m.style.transform = ""; }); }
