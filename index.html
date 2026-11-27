@@ -90,7 +90,7 @@ footer{padding:40px 5vw;text-align:center;color:var(--mute);font-size:13px;borde
 <footer>Flower Launcher не связан с Mojang AB и Microsoft. Minecraft — торговая марка Mojang AB.</footer>
 <script>
 // ВСТАВЬТЕ сюда ссылку на установщик (например, GitHub Releases или Google Диск):
-var DOWNLOAD_URL = "";
+var DOWNLOAD_URL = "https://github.com/abdullamirzoev2011-dotcom/flower-launcher/releases/download/1.0.0/Flower.Launcher.Setup.1.0.0.exe";
 if (DOWNLOAD_URL) document.querySelectorAll(".dl-link").forEach(function (a) { a.href = DOWNLOAD_URL; });
 // появление блоков при прокрутке
 var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
