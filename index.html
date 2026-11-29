@@ -83,7 +83,7 @@ footer{padding:40px 5vw;text-align:center;color:var(--mute);font-size:13px;borde
 <div class="steps"><div class="step rv"><h3>Установите</h3><p>Скачайте установщик и запустите его. Если Windows спросит подтверждение, нажмите «Подробнее → Выполнить в любом случае».</p></div>
 <div class="step rv"><h3>Создайте сборку</h3><p>Выберите версию игры и загрузчик, поставьте нужные моды, ресурс паки и шейдеры.</p></div>
 <div class="step rv"><h3>Играйте</h3><p>Нажмите «Играть». Игра, библиотеки и Java скачаются сами при первом запуске.</p></div></div></section>
-<section id="download"><div class="dl rv"><h2>Скачать Flower Launcher</h2><p class="sub">Версия 1.0.0 · для Windows 10 и 11</p><a class="btn dl-link" id="dl2" href="#download">⬇ Скачать установщик</a><div class="meta"><span>Бесплатно</span><span>Без рекламы</span><span>Fabric · Quilt · Vanilla</span></div></div></section>
+<section id="download"><div class="dl rv"><h2>Скачать Flower Launcher</h2><p class="sub">Версия 1.1.0 · для Windows 10 и 11</p><a class="btn dl-link" id="dl2" href="#download">⬇ Скачать установщик</a><div class="meta"><span>Бесплатно</span><span>Без рекламы</span><span>Fabric · Quilt · Vanilla</span></div></div></section>
 <section id="faq"><div class="center rv"><h2>Вопросы</h2></div><br>
 <details class="rv"><summary>Это бесплатно?</summary><p>Да, лаунчер бесплатный. Сам Minecraft нужно купить у Mojang, чтобы играть на серверах с проверкой лицензии.</p></details>
 <details class="rv"><summary>Откуда берутся моды?</summary><p>С Modrinth: открытого каталога модов, ресурс паков, шейдеров и сборок. Лаунчер скачивает их напрямую.</p></details>
@@ -93,18 +93,18 @@ footer{padding:40px 5vw;text-align:center;color:var(--mute);font-size:13px;borde
 <footer>Flower Launcher не связан с Mojang AB и Microsoft. Minecraft — торговая марка Mojang AB.</footer>
 <script>
 // 1. Ссылка на скачивание (ОБНОВЛЕНА на новый ник)
-var DOWNLOAD_URL = "https://github.com/flower-launcher/flower-launcher/releases/download/1.0.0/Flower.Launcher.Setup.1.0.0.exe";
+var DOWNLOAD_URL = "https://github.com/flower-launcher/flower-launcher/releases/download/1.1.0/Flower.Launcher.Setup.1.1.0.exe";
 if (DOWNLOAD_URL) document.querySelectorAll(".dl-link").forEach(function (a) { a.href = DOWNLOAD_URL; });
 
 // 2. Счётчик скачиваний
-const apiUrl = 'https://api.github.com/repos/flower-launcher/flower-launcher/releases/tags/1.0.0';
+const apiUrl = 'https://api.github.com/repos/flower-launcher/flower-launcher/releases/tags/1.1.0';
 fetch(apiUrl)
   .then(response => {
     if (!response.ok) throw new Error('Ошибка сети');
     return response.json();
   })
   .then(data => {
-    const asset = data.assets.find(a => a.name === 'Flower.Launcher.Setup.1.0.0.exe');
+    const asset = data.assets.find(a => a.name === 'Flower.Launcher.Setup.1.1.0.exe');
     const counterElement = document.getElementById('download-count');
     if (asset && counterElement) {
       counterElement.textContent = asset.download_count;
