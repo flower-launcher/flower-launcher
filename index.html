@@ -97,7 +97,7 @@ var DOWNLOAD_URL = "https://github.com/flower-launcher/flower-launcher/releases/
 if (DOWNLOAD_URL) document.querySelectorAll(".dl-link").forEach(function (a) { a.href = DOWNLOAD_URL; });
 
 // 2. Счётчик скачиваний
-const apiUrl = 'https://api.github.com/repos/flower-launcher/flower-launcher/releases/tags/1.1.0';
+const apiUrl = 'https://github.com/flower-launcher/flower-launcher/releases/download/1.1.0/Flower.Launcher.Setup.1.1.0.exe';
 fetch(apiUrl)
   .then(response => {
     if (!response.ok) throw new Error('Ошибка сети');
