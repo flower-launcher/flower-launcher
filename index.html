@@ -83,7 +83,7 @@ footer{padding:40px 5vw;text-align:center;color:var(--mute);font-size:13px;borde
 <div class="steps"><div class="step rv"><h3>Установите</h3><p>Скачайте установщик и запустите его. Если Windows спросит подтверждение, нажмите «Подробнее → Выполнить в любом случае».</p></div>
 <div class="step rv"><h3>Создайте сборку</h3><p>Выберите версию игры и загрузчик, поставьте нужные моды, ресурс паки и шейдеры.</p></div>
 <div class="step rv"><h3>Играйте</h3><p>Нажмите «Играть». Игра, библиотеки и Java скачаются сами при первом запуске.</p></div></div></section>
-<section id="download"><div class="dl rv"><h2>Скачать Flower Launcher</h2><p class="sub">Версия 1.1.0 · для Windows 10 и 11</p><a class="btn dl-link" id="dl2" href="#download">⬇ Скачать установщик</a><div class="meta"><span>Бесплатно</span><span>Без рекламы</span><span>Fabric · Quilt · Vanilla</span></div></div></section>
+<section id="download"><div class="dl rv"><h2>Скачать Flower Launcher</h2><p class="sub">Версия 1.2.0 · для Windows 10 и 11</p><a class="btn dl-link" id="dl2" href="#download">⬇ Скачать установщик</a><div class="meta"><span>Бесплатно</span><span>Без рекламы</span><span>Fabric · Quilt · Vanilla</span></div></div></section>
 <section id="faq"><div class="center rv"><h2>Вопросы</h2></div><br>
 <details class="rv"><summary>Это бесплатно?</summary><p>Да, лаунчер бесплатный. Сам Minecraft нужно купить у Mojang, чтобы играть на серверах с проверкой лицензии.</p></details>
 <details class="rv"><summary>Откуда берутся моды?</summary><p>С Modrinth: открытого каталога модов, ресурс паков, шейдеров и сборок. Лаунчер скачивает их напрямую.</p></details>
@@ -92,12 +92,142 @@ footer{padding:40px 5vw;text-align:center;color:var(--mute);font-size:13px;borde
 <details class="rv"><summary>Можно ли поменять скин без лицензии?</summary><p>Да. Для локального аккаунта лаунчер сам ставит мод для скинов и подкладывает выбранный скин при запуске.</p></details></section>
 <footer>Flower Launcher не связан с Mojang AB и Microsoft. Minecraft — торговая марка Mojang AB.</footer>
 <script>
-// 1. Ссылка на скачивание (ОБНОВЛЕНА на новый ник)
+// 1. Ссылка на скачивание
 var DOWNLOAD_URL = "https://github.com/flower-launcher/flower-launcher/releases/download/1.2.0/Flower.Launcher.Setup.1.2.0.exe";
 if (DOWNLOAD_URL) document.querySelectorAll(".dl-link").forEach(function (a) { a.href = DOWNLOAD_URL; });
 
-// 2. Счётчик скачиваний
-const apiUrl = const apiUrl = 'https://api.github.com/repos/flower-launcher/flower-launcher/releases/tags/1.2.0';
+// 2. Счётчик скачиваний (ОШИБКА ИСПРАВЛЕНА)
+const apiUrl = 'https://api.github.com/repos/flower-launcher/flower-launcher/releases/tags/1.2.0';
+fetch(apiUrl)
+  .then(response => {
+    if (!response.ok) throw new Error('Ошибка сети');
+    return response.json();
+  })
+  .then(data => {
+    const asset = data.assets.find(a => a.name === 'Flower.Launcher.Setup.1.2.0.exe');
+    const counterElement = document.getElementById('download-count');
+    if (asset && counterElement) {
+      counterElement.textContent = asset.download_count;
+    } else if (counterElement) {
+      counterElement.textContent = '0';
+    }
+  })
+  .catch(error => {
+    console.error('Ошибка при получении статистики:', error);
+    const counterElement = document.getElementById('download-count');
+    if (counterElement) counterElement.textContent = '?';
+  });
+
+// 3. Анимации и эффекты
+var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
+document.querySelectorAll(".rv").forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
+var links = document.querySelectorAll("nav a.l"), so = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) links.forEach(function (l) { l.classList.toggle("on", l.getAttribute("href") === "#" + e.target.id); }); }); }, { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("section[id]").forEach(function (s) { so.observe(s); });
+document.querySelectorAll(".card").forEach(function (c) { c.addEventListener("pointermove", function (e) { var r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }); });
+var m = document.getElementById("mock");
+if (m && matchMedia("(hover:hover)").matches) { m.parentNode.style.perspective = "1200px"; m.addEventListener("pointermove", function (e) { var r = m.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; m.style.transform = "rotateY(" + x * 6 + "deg) rotateX(" + -y * 5 + "deg)"; }); m.addEventListener("pointerleave", function () { m.style.transform = ""; }); }
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flower Launcher — лаунчер Minecraft с модами, шейдерами и скинами</title>
+<meta name="description" content="Flower Launcher: моды, ресурс паки, шейдеры, сборки и скины с Modrinth в одном окне. Бесплатно.">
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#0b0b10;--panel:#14141c;--card:#1a1a24;--line:rgba(255,255,255,.1);--ink:#f4f2f7;--mute:#a8a3b5;--acc:#ec4f8b;--acc2:#c93573;--glow:#ec4f8b55}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Poppins","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(11,11,16,.84),rgba(11,11,16,.93)),url(bg.jpg) center/cover}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:6px;padding:12px 5vw;background:rgba(11,11,16,.55);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:2px;font-size:14px;margin-right:auto}.brand img{width:30px;height:30px;border-radius:9px}
+nav a.l{padding:7px 14px;border-radius:10px;color:var(--mute);font-size:14px;transition:.2s}nav a.l:hover,nav a.l.on{color:var(--ink);background:rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;box-shadow:0 5px 0 var(--acc2),0 16px 38px var(--glow);transition:transform .12s,box-shadow .12s,filter .2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--acc2)}
+.btn.ghost{background:rgba(255,255,255,.1);box-shadow:none;border:1px solid var(--line);backdrop-filter:blur(8px)}.btn.sm{padding:9px 20px;font-size:14px;border-radius:12px;margin-left:8px}
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 5vw 80px;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-5%;z-index:-2;background:url(bg.jpg) center/cover;animation:drift 32s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(800px 460px at 50% 42%,rgba(11,11,16,.55),rgba(11,11,16,.2) 70%),linear-gradient(180deg,rgba(11,11,16,.35),rgba(11,11,16,.1) 40%,rgba(11,11,16,.55))}
+@keyframes drift{from{transform:scale(1.04) translateX(0)}to{transform:scale(1.16) translateX(-2.5%)}}
+h1{font-size:clamp(42px,8.4vw,92px);line-height:1.03;margin:0 0 20px;letter-spacing:-1.5px;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+h1 span{background:linear-gradient(90deg,#fff,#ff8fbd 60%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:660px;margin:0 auto 32px;color:#ece9f2;font-size:clamp(16px,2.2vw,20px);text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}.chips span{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:13px;color:#ece9f2}
+.scroll{position:absolute;bottom:26px;left:50%;width:24px;height:38px;margin-left:-12px;border:2px solid rgba(255,255,255,.4);border-radius:14px}.scroll::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.6s infinite}
+@keyframes sc{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(14px)}}
+section{padding:90px 5vw;max-width:1180px;margin:0 auto}
+h2{font-size:clamp(28px,4vw,42px);margin:0 0 10px;letter-spacing:-.5px}.sub{color:var(--mute);margin:0 0 40px;max-width:640px}.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;padding-top:30px;padding-bottom:30px}
+.fact{padding:18px 20px;border-radius:18px;background:rgba(20,20,28,.6);border:1px solid var(--line);backdrop-filter:blur(10px);text-align:center}.fact b{display:block;font-size:20px;color:#fff}.fact small{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{position:relative;overflow:hidden;background:rgba(24,24,34,.62);border:1px solid var(--line);border-radius:20px;padding:24px;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px at var(--mx,50%) var(--my,0%),rgba(236,79,139,.25),transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:rgba(236,79,139,.6)}.card:hover::before{opacity:1}
+.card .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:linear-gradient(145deg,var(--acc),var(--acc2));margin-bottom:14px;box-shadow:0 8px 22px var(--glow)}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mute);font-size:14.5px}
+.mock{margin:0 auto;max-width:900px;border:1px solid var(--line);border-radius:20px;background:rgba(20,20,28,.78);backdrop-filter:blur(14px);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 90px var(--glow);overflow:hidden;transition:transform .15s;transform-style:preserve-3d}
+.mt{display:flex;align-items:center;gap:18px;padding:13px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}.mt b{color:var(--ink);letter-spacing:2px}.mt .tabs{display:flex;gap:18px;margin:0 auto}.mt .on{color:var(--ink);border-bottom:2px solid var(--acc);padding-bottom:2px}
+.mb{height:360px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;padding:22px;background:radial-gradient(380px 250px at 50% 38%,var(--glow),transparent),rgba(11,11,16,.5)}
+.pl{padding:13px 50px;border-radius:14px;background:var(--acc);font-weight:800;box-shadow:0 5px 0 var(--acc2),0 14px 30px var(--glow)}
+.vc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.vc i{display:block;width:116px;height:60px;border-radius:13px;padding:10px 12px;font-style:normal;font-weight:800;line-height:1.25;color:#fff;background:linear-gradient(150deg,hsl(var(--h) 55% 42%),hsl(calc(var(--h) + 40) 50% 27%))}.vc i small{font-weight:500;opacity:.8}.vc i.on{outline:2px solid #fff;outline-offset:2px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.step{counter-increment:s;position:relative;background:rgba(24,24,34,.62);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(10px)}
+.step::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);font-weight:800;margin-bottom:12px;box-shadow:0 6px 18px var(--glow)}.step h3{margin:0 0 4px}.step p{margin:0;color:var(--mute);font-size:14.5px}
+.dl{position:relative;overflow:hidden;text-align:center;padding:64px 24px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(rgba(14,10,18,.7),rgba(14,10,18,.88)),url(wave.jpg) center/cover;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 90px var(--glow)}
+.dl h2{font-size:clamp(30px,5vw,48px)}.dl .sub{margin:0 auto 30px}.dl .meta{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.dl .meta span{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:13px;color:var(--mute)}
+details{background:rgba(24,24,34,.62);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px;backdrop-filter:blur(10px);transition:border-color .2s}details[open]{border-color:rgba(236,79,139,.55)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}details[open] summary::after{content:"–"}details p{color:var(--mute);margin:12px 0 0}
+footer{padding:40px 5vw;text-align:center;color:var(--mute);font-size:13px;border-top:1px solid var(--line);background:rgba(11,11,16,.6)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:760px){nav a.l{display:none}.mt .tabs{display:none}.mb{height:300px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<nav><a class="brand" href="#top"><img src="favicon.png" alt="">FLOWER LAUNCHER</a><a class="l" href="#features">Возможности</a><a class="l" href="#how">Как начать</a><a class="l" href="#faq">Вопросы</a><a class="btn sm" href="#download">Скачать</a></nav>
+<header class="hero" id="top"><div class="rv">
+<h1>Твой Minecraft.<br><span>Твой лаунчер.</span></h1>
+<p style="text-align: center; margin-top: 15px; color: #ccc;">
+  Уже скачали: <span id="download-count">загрузка...</span> раз
+</p>
+<p class="lead">Моды, ресурс паки, шейдеры, сборки и скины с Modrinth в одном красивом окне. Установка в пару кликов, Java ставится сама.</p>
+<div class="cta"><a class="btn dl-link" href="#download">⬇ Скачать для Windows</a><a class="btn ghost" href="#features">Возможности</a></div>
+<div class="chips"><span>Бесплатно</span><span>Windows 10/11</span><span>Fabric · Quilt · Vanilla</span><span>Все релизы Minecraft</span></div></div><div class="scroll"></div></header>
+<section class="facts"><div class="fact rv"><b>Modrinth</b><small>каталог модов, паков и шейдеров</small></div><div class="fact rv"><b>1 клик</b><small>установка с зависимостями</small></div><div class="fact rv"><b>Java сама</b><small>скачивается под нужную версию</small></div><div class="fact rv"><b>3D-скины</b><small>просмотр и применение</small></div></section>
+<section id="preview"><div class="mock rv" id="mock"><div class="mt"><b>FLOWER LAUNCHER</b><span class="tabs"><span class="on">Главная</span><span>Версии</span><span>Паки ▾</span><span>Скины</span><span>Ещё ▾</span></span><span>Player ▾</span></div>
+<div class="mb"><div class="pl">▶ Играть</div><div class="vc"><i class="on" style="--h:335">1.21.4<br><small>Fabric</small></i><i style="--h:265">1.20.1<br><small>Fabric</small></i><i style="--h:165">1.19.4<br><small>Quilt</small></i><i style="--h:35">1.12.2<br><small>Vanilla</small></i></div></div></div></section>
+<section id="features"><div class="center rv"><h2>Всё для игры в одном месте</h2><p class="sub">Не нужно искать моды по сайтам и раскладывать файлы руками.</p></div>
+<div class="grid">
+<div class="card rv"><div class="ic">🧩</div><h3>Моды, паки, шейдеры</h3><p>Поиск по Modrinth с категориями, сортировкой и фильтром по версии. Зависимости модов ставятся сами.</p></div>
+<div class="card rv"><div class="ic">📦</div><h3>Сборки</h3><p>Создавайте свои или скачивайте готовые в один клик. Доступны все релизы Minecraft.</p></div>
+<div class="card rv"><div class="ic">🧍</div><h3>3D-скины</h3><p>Загрузка PNG или скин любого игрока по нику, вращаемый 3D-просмотр, Classic и Slim.</p></div>
+<div class="card rv"><div class="ic">☕</div><h3>Java ставится сама</h3><p>Лаунчер сам скачивает нужную версию Java под выбранную версию игры.</p></div>
+<div class="card rv"><div class="ic">📜</div><h3>Журнал игр</h3><p>Каждый запуск сохраняется: версия, время игры, число предупреждений и ошибок. Лог можно скопировать.</p></div>
+<div class="card rv"><div class="ic">🎨</div><h3>Ваш стиль</h3><p>Цвет акцента на выбор, тёмная и светлая тема, русский и английский, фирменные фоны главного меню.</p></div>
+</div></section>
+<section id="how"><div class="center rv"><h2>Как начать</h2><p class="sub">Три шага до первой игры.</p></div>
+<div class="steps"><div class="step rv"><h3>Установите</h3><p>Скачайте установщик и запустите его. Если Windows спросит подтверждение, нажмите «Подробнее → Выполнить в любом случае».</p></div>
+<div class="step rv"><h3>Создайте сборку</h3><p>Выберите версию игры и загрузчик, поставьте нужные моды, ресурс паки и шейдеры.</p></div>
+<div class="step rv"><h3>Играйте</h3><p>Нажмите «Играть». Игра, библиотеки и Java скачаются сами при первом запуске.</p></div></div></section>
+<section id="download"><div class="dl rv"><h2>Скачать Flower Launcher</h2><p class="sub">Версия 1.2.0 · для Windows 10 и 11</p><a class="btn dl-link" id="dl2" href="#download">⬇ Скачать установщик</a><div class="meta"><span>Бесплатно</span><span>Без рекламы</span><span>Fabric · Quilt · Vanilla</span></div></div></section>
+<section id="faq"><div class="center rv"><h2>Вопросы</h2></div><br>
+<details class="rv"><summary>Это бесплатно?</summary><p>Да, лаунчер бесплатный. Сам Minecraft нужно купить у Mojang, чтобы играть на серверах с проверкой лицензии.</p></details>
+<details class="rv"><summary>Откуда берутся моды?</summary><p>С Modrinth: открытого каталога модов, ресурс паков, шейдеров и сборок. Лаунчер скачивает их напрямую.</p></details>
+<details class="rv"><summary>Работают ли Forge и NeoForge?</summary><p>Пока нет, поддерживаются Fabric, Quilt и ванильная игра. Forge и NeoForge в планах.</p></details>
+<details class="rv"><summary>Безопасно ли входить через Microsoft?</summary><p>Вход идёт через официальное окно Microsoft. Пароль лаунчеру не передаётся и нигде не хранится.</p></details>
+<details class="rv"><summary>Можно ли поменять скин без лицензии?</summary><p>Да. Для локального аккаунта лаунчер сам ставит мод для скинов и подкладывает выбранный скин при запуске.</p></details></section>
+<footer>Flower Launcher не связан с Mojang AB и Microsoft. Minecraft — торговая марка Mojang AB.</footer>
+<script>
+// 1. Ссылка на скачивание
+var DOWNLOAD_URL = "https://github.com/flower-launcher/flower-launcher/releases/download/1.2.0/Flower.Launcher.Setup.1.2.0.exe";
+if (DOWNLOAD_URL) document.querySelectorAll(".dl-link").forEach(function (a) { a.href = DOWNLOAD_URL; });
+
+// 2. Счётчик скачиваний (ОШИБКА ИСПРАВЛЕНА)
+const apiUrl = 'https://api.github.com/repos/flower-launcher/flower-launcher/releases/tags/1.2.0';
 fetch(apiUrl)
   .then(response => {
     if (!response.ok) throw new Error('Ошибка сети');
