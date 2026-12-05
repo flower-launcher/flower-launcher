@@ -93,18 +93,18 @@ footer{padding:40px 5vw;text-align:center;color:var(--mute);font-size:13px;borde
 <footer>Flower Launcher не связан с Mojang AB и Microsoft. Minecraft — торговая марка Mojang AB.</footer>
 <script>
 // 1. Ссылка на скачивание (ОБНОВЛЕНА на новый ник)
-var DOWNLOAD_URL = "https://github.com/flower-launcher/flower-launcher/releases/download/1.1.0/Flower.Launcher.Setup.1.1.0.exe";
+var DOWNLOAD_URL = "https://github.com/flower-launcher/flower-launcher/releases/download/1.2.0/Flower.Launcher.Setup.1.2.0.exe";
 if (DOWNLOAD_URL) document.querySelectorAll(".dl-link").forEach(function (a) { a.href = DOWNLOAD_URL; });
 
 // 2. Счётчик скачиваний
-const apiUrl = 'https://api.github.com/repos/flower-launcher/flower-launcher/releases/tags/1.1.0';
+const apiUrl = const apiUrl = 'https://api.github.com/repos/flower-launcher/flower-launcher/releases/tags/1.1.0';
 fetch(apiUrl)
   .then(response => {
     if (!response.ok) throw new Error('Ошибка сети');
     return response.json();
   })
   .then(data => {
-    const asset = data.assets.find(a => a.name === 'Flower.Launcher.Setup.1.1.0.exe');
+    const asset = data.assets.find(a => a.name === 'Flower.Launcher.Setup.1.2.0.exe');
     const counterElement = document.getElementById('download-count');
     if (asset && counterElement) {
       counterElement.textContent = asset.download_count;
