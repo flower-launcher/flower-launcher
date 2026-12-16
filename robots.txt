@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flower-launcher.github.io/flower-launcher/sitemap.xml
